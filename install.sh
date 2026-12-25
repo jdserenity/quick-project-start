@@ -81,10 +81,12 @@ sync_managed_templates() {
       shopt -u nullglob dotglob
     fi
   fi
-  for deprecated in DEPLOY.md TODO.md ARCHITECTURE.md KNOWLEDGE.md AGENT-UNDERSTANDING.md PROJECT-KNOWLEDGE.md ARCH-HUMAN.md ARCH-LLM.md CODEMAP.md; do
+  for deprecated in DEPLOY.md TODO.md ARCHITECTURE.md KNOWLEDGE.md AGENT-UNDERSTANDING.md PROJECT-KNOWLEDGE.md ARCH-HUMAN.md ARCH-LLM.md CODEMAP.md AGENT.md; do
     rm -f "$templates_dir/$deprecated"
     rm -f "$bundled_dir/$deprecated"
   done
+  # Older installs left a full AGENTS.md in bundled/; current rules live in AGENT-COMMS.md.
+  rm -f "$bundled_dir/AGENTS.md"
 }
 
 sync_managed_templates

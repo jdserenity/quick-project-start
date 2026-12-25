@@ -933,14 +933,18 @@ test_install_refreshes_templates_on_every_run() {
 
 test_install_removes_deprecated_template_files() {
   setup_install_home
-  mkdir -p "$HOME/.config/quick-proj/templates"
+  mkdir -p "$HOME/.config/quick-proj/templates" "$HOME/.config/quick-proj/bundled"
   printf '%s\n' 'old' >"$HOME/.config/quick-proj/templates/DEPLOY.md"
   printf '%s\n' 'old' >"$HOME/.config/quick-proj/templates/TODO.md"
   printf '%s\n' 'old' >"$HOME/.config/quick-proj/templates/PROJECT-KNOWLEDGE.md"
+  printf '%s\n' 'old lecture rules' >"$HOME/.config/quick-proj/templates/AGENT.md"
+  printf '%s\n' 'old lecture rules' >"$HOME/.config/quick-proj/bundled/AGENTS.md"
   "$INSTALL_SH" >/dev/null
   assert_no_file "$HOME/.config/quick-proj/templates/DEPLOY.md"
   assert_no_file "$HOME/.config/quick-proj/templates/TODO.md"
   assert_no_file "$HOME/.config/quick-proj/templates/PROJECT-KNOWLEDGE.md"
+  assert_no_file "$HOME/.config/quick-proj/templates/AGENT.md"
+  assert_no_file "$HOME/.config/quick-proj/bundled/AGENTS.md"
   teardown_install_home
 }
 
