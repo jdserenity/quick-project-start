@@ -1128,6 +1128,22 @@ test_templates_require_automatic_commits_and_pushes() {
     "logical-commits must allow automatic invocation"
 }
 
+test_templates_comms_explain_only_when_asked() {
+  local comms
+  comms="$(<"$ROOT/templates/AGENT-COMMS.md")"
+
+  assert_contains "$comms" "Explain a concept, define a term, or expand an acronym only when they ask"
+  assert_contains "$comms" "Do not lecture, tutorialize, or add glossary asides in chat"
+  assert_true "$([[ "$comms" != *"zero prior knowledge"* ]] && echo 1)" \
+    "AGENT-COMMS.md must not tell agents to assume zero prior knowledge"
+  assert_true "$([[ "$comms" != *"Define every technical term"* ]] && echo 1)" \
+    "AGENT-COMMS.md must not require defining every technical term"
+  assert_true "$([[ "$comms" != *"might not know"* ]] && echo 1)" \
+    "AGENT-COMMS.md must not tell agents to scan for unknown words"
+  assert_true "$([[ "$comms" != *"leveling up as an engineer"* ]] && echo 1)" \
+    "AGENT-COMMS.md must not describe the maintainer as leveling up"
+}
+
 test_install_syncs_skills_into_config_templates() {
   setup_install_home
   local skill_dir="$ROOT/templates/skills/__tmp-install-skill__"
@@ -1213,6 +1229,7 @@ main() {
     test_update_refreshes_managed_skills_preserves_local
     test_existing_copies_template_skills
     test_templates_require_automatic_commits_and_pushes
+    test_templates_comms_explain_only_when_asked
     test_install_syncs_skills_into_config_templates
   )
 

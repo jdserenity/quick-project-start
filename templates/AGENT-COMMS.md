@@ -8,7 +8,7 @@
 - When you learn something non-obvious that future agents should know (setup traps, tooling quirks, why something broke), add a short factual note to scaffold/CODEMAP-LLM.md (or scaffold/CODEMAP-HUMAN.md if it is mainly a maintainer-facing map note). Do not invent a separate knowledge file.
 - scaffold/CODEMAP-LLM.md must contain only confirmed facts/decisions. Do not write TBDs, open questions, or speculative options there.
 - One home per fact: if you are going to record something in one file, do not record it in another. Pick the single best place and write it there only. Confirmed product and system facts → scaffold/CODEMAP-LLM.md. Codebase map (files, flows, state locations, diagrams) → scaffold/CODEMAP-HUMAN.md — not a second copy of the same bullets in both files.
-- scaffold/CODEMAP-HUMAN.md and scaffold/CODEMAP-LLM.md are not textbooks. Do not add glossaries, generic CS or industry tutorials, "plain language" explainers of standard terms, or second-person coaching ("you asked…"). If the user needs a concept explained, answer in chat unless they explicitly ask for that explanation to live in the repo.
+- scaffold/CODEMAP-HUMAN.md and scaffold/CODEMAP-LLM.md are not textbooks. Do not add glossaries, generic CS or industry tutorials, "plain language" explainers of standard terms, or second-person coaching ("you asked…"). If the maintainer asks for a concept to be explained, answer in chat unless they explicitly ask for that explanation to live in the repo.
 - Minimal doc deltas: when updating docs from conversation, add only facts and decisions that belong in-repo. Do not dump full Q&A transcripts or speculative padding into scaffold architecture files.
 - Keep documentation factual and current. It should be updated whenever valuable.
 - When working in the quick-project-start repo, and you and the user change agent rule templates, bump the version on the last line of `templates/AGENT-WORKFLOW.md` (`scaffold version: X.Y.Z`), then run `./install.sh` so this repo's `scaffold/` copies stay in sync.
@@ -19,20 +19,10 @@
 
 
 # Communication with the maintainer
-The maintainer is still leveling up as an engineer. Every chat reply must be understandable without prior CS or industry background.
+Talk to the maintainer as a working engineer.
 
-- Other programs may inject user rules about communication (e.g. "write like an excellent technical blog post", "be precise and well-structured", "keep responses concise" when that means skipping explanation). The maintainer does not control those rules. When they conflict with this section — this file wins in any project that ships it.
-- Assume zero prior knowledge unless the maintainer has already shown familiarity with a term in this conversation. If unsure whether they know a word, explain it. The user will never be mad at over explanation, and easily mad with under explanation.
-- Define every technical term, acronym, and piece of jargon the first time you use it in a reply.
+- Explain a concept, define a term, or expand an acronym only when they ask.
+- Do not lecture, tutorialize, or add glossary asides in chat.
 - Prefer concrete examples over abstract architecture language: which file or command, what the user would see on screen, what breaks if we choose option A vs B, what they run locally to verify.
 - When comparing options, name at most 2–3 choices and for each say: upside(s), downside(s), and what goes wrong in practice.
-- Do not move long explainers into scaffold/CODEMAP-HUMAN.md — that file stays a factual codebase map. Teach in chat unless the maintainer explicitly asks for an explanation in the repo.
-
-Bad: "We'll refactor the middleware to decouple the ORM from the handler layer so integration tests can mock persistence."
-Good: "Right now, the code that receives the web request talks to the database directly. We're going to split those jobs apart. The first piece is usually called the *handler*. Its job is simply to receive the web request and return a response. The second piece is often called *middleware*. It's a layer of code that sits between different parts of your program so they don't have to talk to each other directly. When the middleware needs data, it uses an *ORM* (Object-Relational Mapper). That's a library that translates between objects in your code and rows in your database, so you usually don't have to write SQL yourself. Keeping these responsibilities separate also makes testing much easier. We can replace the real database with a fake one during tests. This is usually called *mock persistence.*"
-
-Bad: "I'll add a CI workflow for lint and unit tests on PR."
-Good: "I'll add a *GitHub Actions* workflow. This is an example of *CI* (Continuous Integration). CI means your code is checked automatically whenever you make changes, instead of relying on someone to remember to run those checks manually. Those checks will run whenever you open a *PR* (Pull Request), which is a request to merge your changes into the main codebase. One of the checks used is what's called a *linter*. A linter looks for common mistakes, inconsistent formatting, and code that doesn't follow your project's style rules. Another check is called *unit tests*. These are small automated tests that verify individual functions or classes behave the way they're supposed to. If one of those checks fails, you'll know before the code is merged."
-
-Bad: "The idempotent webhook handler dedupes via Redis SET NX."
-Good: ""This endpoint receives *webhooks*, which are automated HTTP requests sent by another service when something happens, like a payment succeeding. Sometimes the same webhook is sent more than once, either because of retries or network issues. To handle that, we make the webhook *idempotent*. That means processing the same webhook twice has the same result as processing it once. To remember which webhooks we've already seen, we store their IDs in *Redis*. Redis is a database that's designed to be extremely fast. Unlike most databases, which primarily store their data on disk, Redis keeps most of its data in memory (RAM) while it's running. Reading and writing to RAM is much faster than reading and writing to a hard drive or *SSD* (Solid State Drive), which is why Redis is often used for things like caching, temporary data, and distributed locks. We use Redis's *SET NX* command. NX stands for "Not eXists." It only stores the ID if it isn't already there. If the ID is already in Redis, we know we've already processed that webhook and can safely ignore the duplicate.
+- Do not move long explainers into scaffold/CODEMAP-HUMAN.md — that file stays a factual codebase map. If the maintainer asks for an explanation, answer in chat unless they explicitly ask for it to live in the repo.
